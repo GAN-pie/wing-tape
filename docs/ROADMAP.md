@@ -96,8 +96,8 @@
 | T1.2 | Implémenter la fenêtre glissante (3 s, recouvrement 1 s) | T1.1 | ✅ |
 | T1.3 | Mettre en place le pipeline à deux flux séparés (capture / inférence) | T1.1 | ✅ |
 | T1.4 | Définir la politique de traitement en cas de retard d'inférence | T1.3 | 🔄 |
-| T1.5 | Abstraire la source audio (micro réel / fichier de test) | T1.1 | 🔄 |
-| T1.6 | Boucle d'exécution continue avec arrêt propre | T1.2, T1.3, T1.4 | 🔄 |
+| T1.5 | Abstraire la source audio (micro réel / fichier de test) | T1.1 | ✅ |
+| T1.6 | Boucle d'exécution continue avec arrêt propre | T1.2, T1.3, T1.4 | ✅ |
 | T1.7 | Journalisation brute minimale (timestamp, scores) | T1.6 | ✅ |
 
 **Livrables** : exécutable tournant en continu, logs de détection horodatés, mesures de temps d'inférence brutes.
@@ -140,6 +140,7 @@
 | T3.4 | Horodatage fiable et stable sur longue durée | T3.3 | ⬜ |
 | T3.5 | Outil de consultation / export des détections | T3.3 | ⬜ |
 | T3.6 | Génération d'un rapport de session (synthèse par espèce, période) | T3.3, T3.5 | ⬜ |
+| T3.7 | Interface de contrôle Web (pause/resume, status API) | — | ✅ |
 
 **Livrables** : base de détections structurée, filtrage des faux positifs opérationnel, moyen de consultation.
 
@@ -390,6 +391,7 @@ Hypothèse : ~6–8 h de travail par semaine. À ajuster librement.
 |---|---|---|
 | 1.0 | 19 oct. 2026 | Création. Phase 5 réduite à l'alimentation batterie (étude solaire retirée du périmètre). |
 | 1.1 | 18 nov. 2026 | Mise à jour majeure : alignement du roadmap sur l'implémentation réelle (Orchestrator, Pipeline, LiteRT) |
+| 1.2 | 02 déc. 2026 | Intégration de l'abstraction audio (T1.5), amélioration de la robustesse (T1.6) et ajout de l'interface de contrôle Web. |
 
 ---
 
