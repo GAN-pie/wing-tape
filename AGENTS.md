@@ -8,19 +8,20 @@
 
 ## 🗺 Architecture & Purpose Map
 
-The project follows an actor-based pattern to coordinate audio capture and ML inference.
+The project follows an actor-based pattern to coordinate audio capture, ML inference, and remote control.
 
 ### Core Workflow
-1. **Audio Sourcing:** Audio is retrieved either from hardware (`CaptureActor` in `pipeline/capture.rs`) or from files (`WAVFileSource` in `pipeline/wav_source.rs`).
+1. **Audio Capture:** `CaptureActor` (in `pipeline/capture.rs`) retrieves audio from hardware or files (`WAVFileSource`).
 2. **Windowing:** Audio is segmented using `SlidingAudioWindow` (in `utils/windowing.rs`).
-3. **Orchestration:** `Orchestrator` (in `pipeline/orchestrator.rs`) routes captured windows to the inference engine.
+3. **Orchestration:** `Orchestrator` (in `pipeline/orchestrator.rs`) routes captured windows to the inference engine and manages pipeline state.
 4. **Inference:** `InferenceActor` (in `pipeline/inference.rs`) executes models via LiteRT.
+5. **Web Control:** `WebControlActor` (in `webui/mod.rs`) provides a web interface to control the pipeline (pause/resume/stop) and monitor status via `SharedStatus`.
 
 ### Key Components
 - **`src/pipeline/`**: The heart of the system, managing the lifecycle of audio data and ML predictions.
+- **`src/webui/`**: Web-based control interface and status API.
 - **`audio-capture/`**: A dedicated crate for low-level audio hardware interaction.
 - **`LiteRT/`**: Contains the patched Google LiteRT project to support RPi3 cross-compilation.
-- **`WAVFileSource`**: Provides a way to use pre-recorded WAV files as an audio source.
 
 ## 🔍 File Index
 
@@ -34,6 +35,7 @@ The project follows an actor-based pattern to coordinate audio capture and ML in
 ### Main Application (`src/`)
 - `src/lib.rs`: Library entry point.
 - `src/bin/birdnet-test.rs`: CLI application for testing BirdNET inference.
+- `src/bin/main.rs`: Main application entry point.
 - `src/pipeline/mod.rs`: Pipeline module definitions and shared types.
 - `src/pipeline/orchestrator.rs`: Coordinates audio capture and inference via actors.
 - `src/pipeline/birdnet.rs`: BirdNET-specific processing logic.
@@ -43,6 +45,7 @@ The project follows an actor-based pattern to coordinate audio capture and ML in
 - `src/pipeline/wav_source.rs`: Implements audio sourcing from WAV files.
 - `src/utils/mod.rs`: Utility module definitions.
 - `src/utils/windowing.rs`: Implements `SlidingAudioWindow` for audio segmenting.
+- `src/webui/mod.rs`: Implementation of the web control actor.
 
 ### Audio Capture Crate (`audio-capture/`)
 - `audio-capture/Cargo.toml`: Crate configuration.
